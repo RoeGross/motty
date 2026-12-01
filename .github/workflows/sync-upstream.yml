@@ -1,0 +1,18 @@
+name: Sync Fork
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync
+        uses: aormsby/Fork-Sync-With-Upstream-action@v2.4
+        with:
+          upstream_repository: t8y2/motty
+          upstream_branch: main
+          target_branch: main
+          github_token: ${{ secrets.GITHUB_TOKEN }}
